@@ -63,3 +63,16 @@ export const ALL_ITEMS = [
 export const clientById = (id) => CLIENTS.find((c) => c.id === id);
 export const byDue = (a, b) => a.due.localeCompare(b.due);
 export const isOverdue = (item) => item.waitingOn != null && item.due < TODAY;
+export function fmtDateTime(iso) {
+  const [date, time] = iso.split("T");
+  const [h, min] = time.split(":").map(Number);
+  const ampm = h >= 12 ? "PM" : "AM";
+  return `${fmtDate(date)}, ${((h + 11) % 12) + 1}:${String(min).padStart(2, "0")} ${ampm}`;
+}
+
+// Whole days from TODAY to a date. Negative means it is in the past.
+export function daysUntil(iso) {
+  const [ay, am, ad] = TODAY.split("-").map(Number);
+  const [by, bm, bd] = iso.split("-").map(Number);
+  return Math.round((Date.UTC(by, bm - 1, bd) - Date.UTC(ay, am - 1, ad)) / 86400000);
+}

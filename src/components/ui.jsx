@@ -1,5 +1,5 @@
 import { useId } from "react";
-
+import { Link } from "react-router-dom";
 export function Button({ variant = "primary", size = "md", ...props }) {
   return <button type="button" className={`btn btn--${variant} btn--${size}`} {...props} />;
 }
@@ -84,11 +84,13 @@ export function Table({ columns, children }) {
 }
 
 // One row of work: what it is, where it lives, its state, who we wait on, when it is due.
-export function TableRow({ title, meta, module, status, statusTone, waitingOn, due, overdue }) {
+export function TableRow({ title, meta, module, status, statusTone, waitingOn, due, overdue, to }) {
   return (
     <tr>
       <td>
-        <div className="row__title">{title}</div>
+        <div className="row__title">
+          {to ? <Link className="row__link" to={to}>{title}</Link> : title}
+        </div>
         <div className="row__meta">{[module, meta].filter(Boolean).join(" · ")}</div>
       </td>
       <td><StatusTag tone={statusTone}>{status}</StatusTag></td>

@@ -3,7 +3,8 @@ import Shell from "./components/Shell.jsx";
 import DesignSystem from "./pages/DesignSystem.jsx";
 import ModulePage from "./pages/ModulePage.jsx";
 import ClientsPage from "./pages/ClientsPage.jsx";
-import { ClientCall, Home } from "./pages/Placeholders.jsx";
+import Home from "./pages/Home.jsx";
+import ClientCall from "./pages/ClientCall.jsx";
 
 export default function App() {
   return (
