@@ -1,0 +1,35 @@
+a.btn { text-decoration: none; }
+
+.shell { display: flex; min-height: 100vh; }
+.shell__main { flex: 1; min-width: 0; }
+
+.sidebar { position: sticky; top: 0; align-self: flex-start; width: 232px; height: 100vh; flex-shrink: 0; display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-5) var(--sp-4); background: var(--surface); border-right: 1px solid var(--border); }
+.sidebar__brand { padding: 0 var(--sp-2); font-size: var(--fs-lg); font-weight: 700; }
+.sidebar__role { display: flex; flex-direction: column; gap: var(--sp-1); font-size: var(--fs-xs); font-weight: 600; color: var(--text-3); }
+.sidebar__role .input { font-size: var(--fs-sm); font-weight: 400; }
+
+.nav { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.nav__link { display: flex; align-items: center; padding: var(--sp-2) var(--sp-3); border-radius: var(--radius); color: var(--text-2); font-weight: 600; text-decoration: none; }
+.nav__link:hover { background: var(--surface-2); color: var(--text); }
+.nav__link.active { background: var(--accent-soft); color: var(--accent); }
+.nav__divider { height: 1px; margin: var(--sp-2) 0; background: var(--border); }
+
+.page { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--sp-5) var(--sp-7); display: flex; flex-direction: column; gap: var(--sp-5); }
+.page__sub { margin-top: var(--sp-1); color: var(--text-2); }
+
+.client-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--sp-4); }
+.client-card__stats { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+
+@media (max-width: 800px) {
+  .shell { flex-direction: column; }
+  .shell__main { padding-bottom: 72px; }
+  .sidebar { position: static; width: auto; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-right: 0; border-bottom: 1px solid var(--border); }
+  .sidebar__brand { margin-right: auto; }
+  .sidebar__role { flex-direction: row; align-items: center; }
+
+  /* The nav becomes a bottom tab bar on phones */
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; flex: none; flex-direction: row; gap: 0; padding: var(--sp-1) var(--sp-2) calc(var(--sp-1) + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border); overflow-x: auto; }
+  .nav__link { flex: 1 0 auto; justify-content: center; padding: var(--sp-3); font-size: var(--fs-xs); }
+  .nav__divider { display: none; }
+  .page { padding: var(--sp-5) var(--sp-4) var(--sp-6); }
+}
